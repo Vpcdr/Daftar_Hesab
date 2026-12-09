@@ -47,7 +47,7 @@ details{margin-bottom:8px}summary{font-weight:600;cursor:pointer;padding:6px 0}
 :root[data-t=dark]{--bg2:#0b0e13;--line:#2c3547;--inp:#151a23;--sh:0,0,0}
 :root[data-t=choc]{--bg2:#e2cfb3;--line:#d2bb9a;--inp:#fffaf0;--sh:59,36,22}
 :root[data-t=navy]{--bg2:#141b23;--line:#3a4a5c;--inp:#222d3a;--sh:0,0,0}
-body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;min-height:100vh}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;min-height:100dvh}
 .card,.rw{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,#fff),var(--card));box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 18px rgba(var(--sh),.16),0 2px 4px rgba(var(--sh),.14)}
 input,select,textarea{border:1px solid var(--line);background:var(--inp);border-radius:12px;box-shadow:inset 0 2px 5px rgba(var(--sh),.14)}
 button{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff),var(--ac));box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 62%,#000),0 8px 12px rgba(var(--sh),.22);transition:transform .08s,box-shadow .08s;margin:2px 2px 7px}
@@ -98,6 +98,34 @@ body.pp #app{display:none!important}body.pp #ps{display:block}
 .ban{padding:10px 14px!important;margin-bottom:8px!important}.ban .bt{font-size:18px}.ban .bs{margin:2px 0 4px;font-size:12px}.ban .clock{font-size:24px}
 .stats{gap:8px}.stats .card{padding:6px 10px;margin-bottom:8px}.stats .big{font-size:18px}
 .ft{margin:10px 0 4px}
+html.hm-on,html.hm-on body{overflow:hidden;height:100dvh}
+.hm{height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 80px);display:flex;flex-direction:column;gap:8px;min-height:0}
+.hm>.ban,.hm>.card,.hm>.warn,.hm>.stats{flex:0 0 auto}
+.hm .ban{padding:12px 16px!important;margin:0!important}.hm .ban .bt{font-size:21px}.hm .ban .clock{font-size:30px}.hm .ban .bs{font-size:12.5px}
+.hm .stats .card{padding:8px 12px;margin:0}.hm .stats .big{font-size:22px}.hm .warn,.hm>.card{margin:0!important}
+.hm .grid{flex:1 1 0;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px!important;margin:2px 0 0}
+.hm .grid .tile{height:100%;justify-content:center;font-size:clamp(13px,3.7vw,17px);padding:4px 2px;gap:4px}
+.hm .grid .tile span{font-size:clamp(26px,8.5vw,42px)}
+.fb{position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:content-box;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,#000));border-radius:24px 24px 0 0;box-shadow:0 -6px 16px rgba(var(--sh),.22);z-index:30;display:flex;justify-content:center;align-items:flex-end}
+.fab{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;margin:0;padding:0;font-size:44px;line-height:1;font-weight:400;color:#fff;background:linear-gradient(180deg,#ff7b6e,#d62839);border:7px solid var(--bg);box-shadow:0 5px 0 #8f1620,0 10px 16px rgba(var(--sh),.35)}
+.fab:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #8f1620}
+.fc{font-size:11px;color:var(--mut);padding-bottom:6px}.fc b{color:var(--ac)}
+.bd{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,.45);z-index:50}
+.sh2{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--card);border-radius:26px 26px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.35);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sg2{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}.st2{text-align:center;font-weight:800;margin-bottom:12px}
+.so{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 4px;font-size:14px;margin:0 0 5px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,#fff),var(--tc));box-shadow:0 5px 0 color-mix(in srgb,var(--tc) 58%,#000),0 10px 14px rgba(var(--sh),.25)}.sb span{font-size:30px}
+.mbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mbar b{font-size:17px}.mbar .ib{margin:0}
+.dr{position:fixed;top:0;bottom:0;right:0;width:78%;max-width:330px;background:var(--card);z-index:51;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 14px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.35);animation:inn .2s ease-out}
+@keyframes inn{from{transform:translateX(100%)}to{transform:none}}
+.dh{font-weight:800;font-size:18px;margin-bottom:14px}
+.di{display:flex;gap:10px;align-items:center;width:100%;justify-content:flex-start;text-align:right;margin:0 0 9px;padding:13px 14px;font-size:15px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,#000));color:var(--tx);border:1px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.di.on{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff),var(--ac));color:#fff;border-color:transparent}
+.hm .ban .cr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:2px}
+.hm .warn{padding:5px 10px;font-size:13px;border-radius:10px}
+.hm>.card{padding:6px 10px!important}
+@media (max-height:720px){.hm{gap:6px}.hm .ban{padding:8px 12px!important}.hm .ban .bs{display:none}.hm .ban .bt{font-size:18px}.hm .ban .clock{font-size:22px}.hm .stats .card{padding:5px 10px}.hm .stats .big{font-size:18px}.hm .grid{gap:8px!important}.hm .grid .tile span{font-size:21px}.hm .grid .tile{font-size:12.5px;gap:1px}}
 </style>
 </head>
 <body>
@@ -114,7 +142,7 @@ S.first=S.first||Date.now();
 function rid(){return Math.random().toString(36).slice(2,8)}
 S.dev=S.dev||('D'+rid().toUpperCase());S.role=S.role||'solo';S.bc=S.bc||'';S.bname=S.bname||'';S.br=S.br||{};S.dels=S.dels||[];S.alias=S.alias||{};
 S.docs.forEach(function(d,i){if(!d.id){d.id=S.dev+'-'+Date.now().toString(36)+rid().slice(0,3)+i;d.ts=d.ts||Date.now()}if(d.by===undefined)d.by=''});
-var VER='Ver10.0Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
+var VER='Ver10.1Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
 var TI={doc:['📝','#3f6591'],docs:['🗂️','#5b6fd6'],cust:['👥','#1f9d8a'],rep:['📊','#c9772b'],bal:['⚖️','#8a5cc6'],notes:['🗒️','#c9a21b'],inst:['💳','#c24a4a'],tools:['🧮','#4a8f3c'],mgmt:['⚙️','#5a6b7d']};
 var tab='home',ed=-1,repC='',repQ='',repF='',repT='',tf='',bf='',unl=false,XD={};
 var TYPES=['مشتری','بانک','صندوق','هزینه','درآمد','سایر'],LM={'یک‌ماهه (رایگان)':1,'۶ ماهه':6,'۹ ماهه':9,'یک‌ساله':12,'دو ساله':24,'دائمی':0};
@@ -137,7 +165,7 @@ function bal(f){var b={};S.docs.forEach(function(d){if(f&&(f=='own'?!own(d):d.by
 function addCust(n,t){n=String(n).replace(/\s+/g,' ').trim();if(n&&S.cust.every(function(c){return nz(c.name)!=nz(n)}))S.cust.push({type:t||'مشتری',name:n,job:'',addr:'',note:'',photo:'',logo:''})}
 
 /* ---------- routing: back/home buttons, hardware back, refresh stays ---------- */
-function show(t){tab=PG[t]?t:'home';ed=-1;repQ='';repF='';repT='';if(tab=='doc')initDL(-1);render();scrollTo(0,0)}
+function show(t){tab=PG[t]?t:'home';ed=-1;fo=0;mm=0;repQ='';repF='';repT='';if(tab=='doc')initDL(-1);render();scrollTo(0,0)}
 var MTR=['help','contact','about','sync'];
 function nav(t){if(MTR.indexOf(t)>=0){mt=t;t='mgmt'}if(t==tab){if(t=='mgmt')render();return}var n=(history.state&&history.state.n||0)+1;history.pushState({t:t,n:n},'','#'+t);show(t)}
 function back(){var n=history.state&&history.state.n||0;if(n>0)history.back();else nav('home')}
@@ -183,21 +211,24 @@ function ex(k,kind){var x=XD[k],tx=x.t+'\n'+x.r.map(function(r){return r.join(' 
 
 /* ---------- shell ---------- */
 function render(){
- document.documentElement.setAttribute('data-t',S.theme);
+ document.documentElement.setAttribute('data-t',S.theme);document.documentElement.classList.toggle('hm-on',tab=='home'&&!lk());
  if(lk()){$('app').innerHTML=lockH();return}
  var h=tab=='home'?'':'<header class="np"><button class="g ib" onclick="back()" title="بازگشت">‹</button><h2>'+PG[tab]+'</h2><button class="g ib" onclick="goHome()" title="صفحه اصلی">⌂</button></header>';
- $('app').innerHTML=h+({home:vHome,doc:vDoc,docs:vDocs,cust:vCust,rep:vRep,bal:vBal,sync:vSync,about:vAbout,contact:vContact,dview:vDview,cview:vCview,iview:vIview,nview:vNview,rview:vRview,prof:vProf,notes:vNotes,inst:vInst,tools:vTools,mgmt:vMgmt,help:vHelp})[tab]()+FT;
- if(tab=='home')tick();if(tab=='doc')diff();if(tab=='mgmt'){var q=document.querySelector('.tb.on');if(q&&q.scrollIntoView)q.scrollIntoView({block:'nearest',inline:'center'})}
+ $('app').innerHTML=h+({home:vHome,doc:vDoc,docs:vDocs,cust:vCust,rep:vRep,bal:vBal,sync:vSync,about:vAbout,contact:vContact,dview:vDview,cview:vCview,iview:vIview,nview:vNview,rview:vRview,prof:vProf,notes:vNotes,inst:vInst,tools:vTools,mgmt:vMgmt,help:vHelp})[tab]()+(tab=='home'?'':FT);
+ if(tab=='home')tick();if(tab=='doc')diff();
 }
 function vHome(){
  var b=bal(),cr=0,db=0,over=[],t=today(),late=S.inst.filter(function(i){return i.due<=t}).length;
  for(var k in b){if(b[k]>0)cr+=b[k];else{db-=b[k];if(-b[k]>S.alert)over.push(k)}}
- return '<div class="ban">'+(S.prof.logo?'<img class="bl" src="'+S.prof.logo+'">':'')+'<div class="bt">📒 دفترحساب</div><div class="bs">طراحی توسط وحید گل دی پور</div>'+roleChip()+(S.prof.name||S.prof.family?'<div>'+(S.prof.photo?'<img class="av" style="width:36px;height:36px;vertical-align:middle" src="'+S.prof.photo+'"> ':'👤 ')+'<b>'+esc((S.prof.name||'')+' '+(S.prof.family||''))+'</b> <span style="opacity:.85">'+esc([S.prof.job,S.prof.phone].filter(Boolean).join(' · '))+'</span></div>':'<div style="opacity:.85">پروفایل مدیر را از «مدیریت» تکمیل کنید</div>')+'<div class="clock" id="clk"></div><div id="dt"></div></div>'
+ return '<div class="hm"><div class="ban">'+(S.prof.logo?'<img class="bl" src="'+S.prof.logo+'">':'')+'<div class="bt">📒 دفترحساب</div><div class="bs">طراحی توسط وحید گل دی پور</div>'+roleChip()+(S.prof.name||S.prof.family?'<div>'+(S.prof.photo?'<img class="av" style="width:36px;height:36px;vertical-align:middle" src="'+S.prof.photo+'"> ':'👤 ')+'<b>'+esc((S.prof.name||'')+' '+(S.prof.family||''))+'</b> <span style="opacity:.85">'+esc([S.prof.job,S.prof.phone].filter(Boolean).join(' · '))+'</span></div>':'<div style="opacity:.85">پروفایل مدیر را از «مدیریت» تکمیل کنید</div>')+'<div class="cr"><div class="clock" id="clk"></div><div id="dt"></div></div></div>'
  +(over.length?'<div class="warn">بدهی بیش از سقف هشدار: '+over.map(esc).join('، ')+'</div>':'')
  +(late?'<div class="warn">'+late+' قسط سررسید شده یا امروز است</div>':'')+licW()
  +'<div class="stats"><div class="card"><div class="mut">بدهی من · '+S.cur+'</div><div class="big nr">'+fmt(db)+'</div></div><div class="card"><div class="mut">طلب من · '+S.cur+'</div><div class="big ng">'+fmt(cr)+'</div></div></div>'
- +'<div class="grid">'+Object.keys(TI).map(function(k){return '<button class="tile" style="--tc:'+TI[k][1]+'" onclick="nav(\''+k+'\')"><span>'+TI[k][0]+'</span>'+PG[k]+'</button>'}).join('')+'</div>';
+ +'<div class="grid">'+Object.keys(TI).map(function(k){return '<button class="tile" style="--tc:'+TI[k][1]+'" onclick="nav(\''+k+'\')"><span>'+TI[k][0]+'</span>'+PG[k]+'</button>'}).join('')+'</div></div>'+fabH();
 }
+var fo=0;
+function fabH(){return '<div class="fb np"><button class="fab" onclick="fo=1;render()" aria-label="جدید">+</button><div class="fc">طراحی توسط <b>وحید گل دی پور</b></div></div>'+(fo?'<div class="bd" onclick="fo=0;render()"></div><div class="sh2"><div class="sg2"></div><div class="st2">ثبت جدید</div><div class="so">'+[['📝','صدور سند','doc','#3f6591'],['🗒️','یادداشت جدید','note','#c9a21b'],['💳','قسط جدید','inst','#c24a4a']].map(function(x){return '<button class="sb" style="--tc:'+x[3]+'" onclick="fgo(\''+x[2]+'\')"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div></div>':'')}
+function fgo(k){fo=0;if(k=='doc')nav('doc');else if(k=='note')op('nview',-1,1);else op('iview',-1,1)}
 function tick(){var e=$('clk');if(!e||tab!='home')return;var n=new Date(),j=jal(n);e.textContent=n.toTimeString().slice(0,8);$('dt').textContent=j.d+' '+MF[j.m-1]+' '+j.y;setTimeout(tick,1000)}
 
 /* ---------- documents ---------- */
@@ -378,7 +409,10 @@ function vProf(){var P=S.prof,has=P.name||P.family,e=V.e||!has,so=P.soc;
  var rows=F7.map(function(f){return[f[1],P[f[0]]||'']}).concat(Object.keys(so).map(function(k){return[k,so[k]]}));
  return '<div class="card"><div class="row" style="align-items:center">'+(P.photo?'<img class="av" src="'+P.photo+'">':'')+(P.logo?'<img class="ip" src="'+P.logo+'">':'')+(P.stamp?'<img class="ip" src="'+P.stamp+'">':'')+'</div><div class="big">👤 '+esc((P.name||'')+' '+(P.family||''))+'</div>'+rows.slice(2).filter(function(r){return r[1]}).map(function(r){return '<div><span class="mut">'+r[0]+': </span>'+esc(r[1])+'</div>'}).join('')+'<div class="np" style="margin-top:8px"><button onclick="V.e=1;render()">ویرایش</button><button class="g r" onclick="if(confirm(\'پروفایل حذف شود؟\')){S.prof={soc:{}};save();render()}">حذف</button></div>'+xb('pr','پروفایل مدیر',rows)+'</div>'}
 var mt='prof',MT_L=[['prof','👤 پروفایل'],['set','🎨 تنظیمات'],['lic','🔑 لایسنس'],['sec','🔒 امنیت'],['sync','🔄 تجمیع'],['help','❓ راهنما'],['contact','💬 ارتباط'],['about','ℹ️ درباره']];
-function mtab(){return '<div class="tabs np">'+MT_L.map(function(x){return '<button class="tb'+(x[0]==mt?' on':'')+'" onclick="mt=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>'}
+var mm=0;
+function mTitle(){for(var i=0;i<MT_L.length;i++)if(MT_L[i][0]==mt)return MT_L[i][1];return''}
+function mbarH(){return '<div class="mbar np"><button class="ib" onclick="mm=1;render()" aria-label="منو">☰</button><b>'+mTitle()+'</b></div>'}
+function drH(){return '<div class="bd" onclick="mm=0;render()"></div><div class="dr"><div class="dh">⚙️ مدیریت</div>'+MT_L.map(function(x){return '<button class="di'+(x[0]==mt?' on':'')+'" onclick="mt=\''+x[0]+'\';mm=0;render()">'+x[1]+'</button>'}).join('')+'</div>'}
 function vMgmt(){var P=S.prof,has=P.name||P.family,th=[['light','روشن'],['dark','تاریک'],['choc','کرم شکلاتی'],['navy','سرمه‌ای / زغالی']],b='';
  if(mt=='prof')b='<div class="rw"><div class="rt"><b>👤 '+(has?esc((P.name||'')+' '+(P.family||'')):'پروفایل مدیر')+'</b><div class="mut">'+(has?esc([P.job,P.phone].filter(Boolean).join(' · ')):'هنوز تکمیل نشده')+'</div></div><div class="rb"><button class="g sm" onclick="op(\'prof\',0,0)">مشاهده</button><button class="g sm" onclick="op(\'prof\',0,1)">ویرایش</button></div></div><div class="mut">نام، شغل، تلفن، ایمیل، آیدی پیام‌رسان‌ها، عکس پرسنلی، لوگو و مهر در «ویرایش» وارد می‌شود و در صفحه‌ی اصلی و خروجی‌ها دیده می‌شود.</div>';
  else if(mt=='set')b='<div class="card"><label>پوسته</label><select onchange="S.theme=this.value;save();render()">'+th.map(function(t){return '<option value="'+t[0]+'"'+(S.theme==t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select><label>واحد پول</label><select onchange="S.cur=this.value;save();render()">'+CUR.map(function(c){return '<option'+(c==S.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select><label>سقف هشدار بدهی</label><input inputmode="numeric" value="'+fmt(S.alert)+'" oninput="this.value=fmt(num(this.value))" onchange="S.alert=num(this.value);save()"></div>'+alM();
@@ -388,7 +422,7 @@ function vMgmt(){var P=S.prof,has=P.name||P.family,th=[['light','روشن'],['da
  else if(mt=='help')b=vHelp();
  else if(mt=='contact')b=vContact();
  else b=vAbout();
- return mtab()+b}
+ return mbarH()+b+(mm?drH():'')}
 function alM(){var p=window.Notification?Notification.permission:'unsupported';return '<details class="card" open><summary>هشدار آلارم ⏰</summary><div class="mut">وضعیت اعلان: '+(p=='granted'?'<span class="ng">فعال</span>':p=='denied'?'<span class="nr">مسدود (از تنظیمات مرورگر باز کنید)</span>':p=='unsupported'?'پشتیبانی نمی‌شود':'غیرفعال')+'</div><button onclick="askN()">فعال‌سازی اعلان</button><div class="mut" style="margin-top:6px">برای هشدار مطمئن وقتی برنامه کاملاً بسته است، در هر آلارم دکمه‌ی «⏰ تقویم گوشی» را بزنید تا در تقویم گوشی هم ثبت شود.</div></details>'}
 function rsH(){return '<details class="card" open><summary>ریست نرم‌افزار 🔒</summary>'+(unl?'<div class="mut">ریست نرم: اسناد، یادداشت‌ها و اقساط پاک می‌شود؛ مشتریان، پروفایل و تنظیمات می‌ماند.<br>ریست سخت: همه‌چیز، حتی رمزها، پاک می‌شود.<br>قبل از هر ریست، نسخه پشتیبان خودکار دانلود می‌شود.</div><button class="g" onclick="rst(\'soft\')">ریست نرم</button><button class="r" onclick="rst(\'hard\')">ریست سخت</button>':'<div class="mut">برای دسترسی، با رمز مدیر وارد شوید.</div><button onclick="unlock()">ورود با رمز مدیر</button><button class="g" onclick="recover(\'adm\')">فراموشی رمز</button>')+'</details>'}
 function rst(k){if(!unl){alert('ابتدا با رمز مدیر وارد شوید');return}
