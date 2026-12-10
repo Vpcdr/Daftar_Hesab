@@ -140,13 +140,14 @@ var S={docs:[],cust:[],notes:[],inst:[],theme:'light',cur:'تومان',alert:500
 try{var r=localStorage.getItem('sanad2')||localStorage.getItem('sanad1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 S.first=S.first||Date.now();
 function rid(){return Math.random().toString(36).slice(2,8)}
-S.dev=S.dev||('D'+rid().toUpperCase());S.role=S.role||'solo';S.bc=S.bc||'';S.bname=S.bname||'';S.br=S.br||{};S.dels=S.dels||[];S.alias=S.alias||{};
+S.dev=S.dev||('D'+rid().toUpperCase());S.role=S.role||'solo';S.bc=S.bc||'';S.bname=S.bname||'';S.br=S.br||{};S.dels=S.dels||[];S.alias=S.alias||{};bkS();
 S.docs.forEach(function(d,i){if(!d.id){d.id=S.dev+'-'+Date.now().toString(36)+rid().slice(0,3)+i;d.ts=d.ts||Date.now()}if(d.by===undefined)d.by=''});
-var VER='Ver10.1Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
+var VER='Ver11.0Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
 var TI={doc:['📝','#3f6591'],docs:['🗂️','#5b6fd6'],cust:['👥','#1f9d8a'],rep:['📊','#c9772b'],bal:['⚖️','#8a5cc6'],notes:['🗒️','#c9a21b'],inst:['💳','#c24a4a'],tools:['🧮','#4a8f3c'],mgmt:['⚙️','#5a6b7d']};
 var tab='home',ed=-1,repC='',repQ='',repF='',repT='',tf='',bf='',unl=false,XD={};
 var TYPES=['مشتری','بانک','صندوق','هزینه','درآمد','سایر'],LM={'یک‌ماهه (رایگان)':1,'۶ ماهه':6,'۹ ماهه':9,'یک‌ساله':12,'دو ساله':24,'دائمی':0};
-function save(){try{localStorage.setItem('sanad2',JSON.stringify(S))}catch(e){if(!window.qa){window.qa=1;alert('حافظه‌ی مرورگر پر است و اطلاعات ذخیره نشد. حجم تصاویر را کم کنید یا پشتیبان بگیرید.')}}}
+function save(){saveQ();bkSched()}
+function saveQ(){try{localStorage.setItem('sanad2',JSON.stringify(S))}catch(e){if(!window.qa){window.qa=1;alert('حافظه‌ی مرورگر پر است و اطلاعات ذخیره نشد. حجم تصاویر را کم کنید یا پشتیبان بگیرید.')}}}
 function $(i){return document.getElementById(i)}
 function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function num(s){return parseInt(String(s).replace(/[^\d]/g,''))||0}
@@ -350,6 +351,57 @@ function calcV(){var d=toDate($('v0').value,+$('v1').value,+$('v2').value,+$('v3
  var s=cal('persian',d),g=cal('gregory',d),q=cal('islamic-umalqura',d);$('o4').innerHTML='شمسی: <b>'+s.y+'/'+pad(s.m)+'/'+pad(s.d)+'</b> ('+MF[s.m-1]+')<br>میلادی: <b>'+g.y+'/'+pad(g.m)+'/'+pad(g.d)+'</b><br>قمری: <b>'+q.y+'/'+pad(q.m)+'/'+pad(q.d)+'</b>'}
 
 
+/* ---------- backup channels ---------- */
+var NAMES={tg:'تلگرام',bl:'بله',gh:'گیت‌هاب'};
+function bkS(){var b=S.bk=S.bk||{};b.tg=b.tg||{};b.bl=b.bl||{};b.gh=b.gh||{};b.log=b.log||[];if(b.auto===undefined)b.auto='open';return b}
+function bkText(){var o=Object.assign({},S);delete o.bk;o.kind='sanad-full';o.exported=Date.now();return JSON.stringify(o)}
+function b64e(u){var s='',i;for(i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+async function encT(text,pw){var en=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),km=await crypto.subtle.importKey('raw',en.encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,en.encode(text)));return JSON.stringify({kind:'daftar-enc',v:1,kdf:'PBKDF2-SHA256',it:200000,salt:b64e(salt),iv:b64e(iv),data:b64e(ct)})}
+async function decT(o,pw){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u(o.salt),iterations:o.it||200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(o.iv)},k,b64u(o.data)))}
+function stamp(){var n=new Date();return today().replace(/\//g,'')+'-'+pad(n.getHours())+pad(n.getMinutes())+pad(n.getSeconds())}
+function errM(e){return e&&e.name=='TypeError'?'اتصال برقرار نشد (اینترنت، فیلترینگ یا نیاز به آدرس پروکسی)':(e&&e.message)||'خطا'}
+function chBase(k){var b=bkS()[k];return (b.b||(k=='tg'?'https://api.telegram.org':'https://tapi.bale.ai')).replace(/\/+$/,'')}
+async function sendBot(k,name,text,cap){var b=bkS()[k],fd=new FormData();fd.append('chat_id',b.c);fd.append('caption',cap);fd.append('document',new Blob([text],{type:'application/json'}),name);var r=await fetch(chBase(k)+'/bot'+b.t+'/sendDocument',{method:'POST',body:fd}),j=await r.json();if(!j.ok)throw new Error(j.description||('HTTP '+r.status));return true}
+async function sendGH(name,text){var g=bkS().gh,r=await fetch('https://api.github.com/repos/'+g.r+'/contents/daftar-backups/'+S.dev+'/'+name,{method:'PUT',headers:{Authorization:'Bearer '+g.t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'backup '+name,content:b64e(new TextEncoder().encode(text))})}),j=await r.json();if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return true}
+function anyBk(){var b=bkS();return ['tg','bl'].some(function(k){return b[k].on&&b[k].t&&b[k].c})||!!(b.gh.on&&b.gh.t&&b.gh.r)}
+async function bkRun(man){var b=bkS(),on=['tg','bl','gh'].filter(function(k){return b[k].on&&(k=='gh'?(b.gh.t&&b.gh.r):(b[k].t&&b[k].c))}),st=function(m){var e=$('bkst');if(e)e.innerHTML=m};
+ if(!on.length){if(man)st('<span class="nr">هیچ مقصدی فعال و کامل نیست (توکن و شناسه را وارد و «فعال باشد» را بزنید)</span>');return 0}
+ if(window.bkBusy)return 0;window.bkBusy=1;if(man)st('در حال ارسال…');var res=[],okc=0;
+ try{var text=bkText(),nm='daftar-'+S.dev+'-'+stamp()+'.json';
+  if(b.enc){if(!b.pw||!window.crypto||!crypto.subtle)throw new Error('برای رمزگذاری، گذرواژه و اتصال امن (https) لازم است');text=await encT(text,b.pw);nm=nm.replace('.json','.enc.json')}
+  var cap='دفترحساب | پشتیبان | '+today()+' | '+S.docs.length+' سند | '+S.dev;
+  for(var i=0;i<on.length;i++){var k=on[i];try{if(k=='gh')await sendGH(nm,text);else await sendBot(k,nm,text,cap);res.push(NAMES[k]+' ✓');okc++}catch(e){res.push(NAMES[k]+' ✗ '+errM(e))}}
+ }catch(e){res.push('✗ '+errM(e))}
+ window.bkBusy=0;if(okc)b.last=Date.now();b.log.unshift({t:Date.now(),r:res.join(' · '),m:man?1:0});b.log=b.log.slice(0,12);saveQ();
+ if(man)st(res.map(function(x){return '<div class="'+(x.indexOf('✓')>0?'ng':'nr')+'">'+esc(x)+'</div>'}).join(''));else if(tab=='mgmt'&&mt=='bk')render();return okc}
+function bkSched(){var b=S.bk;if(!b||b.auto!='change'||window.bkT||!anyBk())return;window.bkT=setTimeout(function(){window.bkT=0;if(navigator.onLine!==false)bkRun(false)},12e4)}
+function bkAuto(){var b=bkS();if(!b.auto||b.auto=='off'||!anyBk())return;if(!b.last||Date.now()-b.last>216e5)setTimeout(function(){if(navigator.onLine!==false)bkRun(false)},3000)}
+async function bkDl(){var b=bkS(),t=bkText(),n='daftar-'+S.dev+'-'+stamp()+'.json';try{if(b.enc){if(!b.pw||!window.crypto||!crypto.subtle){alert('گذرواژه‌ی رمزگذاری یا اتصال امن موجود نیست');return}t=await encT(t,b.pw);n=n.replace('.json','.enc.json')}}catch(e){alert(errM(e));return}dl(n,'application/json',t)}
+function bset(k,f,v){bkS()[k][f]=v;saveQ()}
+function bgl(f,v){bkS()[f]=v;saveQ()}
+async function bTest(k){var b=bkS(),st=function(m){var e=$('bt_'+k);if(e)e.innerHTML=m};st('در حال آزمایش…');
+ try{if(k=='gh'){var g=b.gh,r=await fetch('https://api.github.com/repos/'+g.r,{headers:{Authorization:'Bearer '+g.t,Accept:'application/vnd.github+json'}}),j=await r.json();if(!r.ok)throw new Error(j.message||('HTTP '+r.status));st(j.permissions&&j.permissions.push?'<span class="ng">✓ مخزن '+esc(j.full_name)+' و اجازه‌ی نوشتن تأیید شد</span>'+(j.private?'':'<div class="nr">⚠️ این مخزن عمومی است؛ پشتیبان‌ها برای همه دیده می‌شود. مخزن خصوصی بسازید.</div>'):'<span class="nr">توکن اجازه‌ی نوشتن (Contents) ندارد</span>');return}
+  var u=chBase(k)+'/bot'+b[k].t+'/',j1=await (await fetch(u+'getMe')).json();if(!j1.ok)throw new Error(j1.description||'توکن نامعتبر است');
+  var out='<span class="ng">✓ ربات '+esc((j1.result&&(j1.result.username||j1.result.first_name))||'')+' تأیید شد</span>';
+  if(b[k].c){var j2=await (await fetch(u+'sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:b[k].c,text:'✅ دفترحساب: اتصال پشتیبان‌گیری برقرار است'})})).json();out+=j2.ok?'<br><span class="ng">✓ پیام آزمایشی به چت ارسال شد</span>':'<br><span class="nr">ارسال به این چت ممکن نشد: '+esc(j2.description||'')+'</span>'}
+  st(out)}catch(e){st('<span class="nr">'+esc(errM(e))+'</span>')}}
+async function bFind(k){var b=bkS(),st=function(m){var e=$('bt_'+k);if(e)e.innerHTML=m};st('در حال جست‌وجو…');
+ try{var j=await (await fetch(chBase(k)+'/bot'+b[k].t+'/getUpdates?limit=50')).json();if(!j.ok)throw new Error(j.description||'خطا');var seen={},h='';
+  (j.result||[]).forEach(function(u){var m=u.message||u.edited_message||u.channel_post;if(m&&m.chat&&!seen[m.chat.id]){seen[m.chat.id]=1;var n=m.chat.title||[m.chat.first_name,m.chat.last_name].filter(Boolean).join(' ')||m.chat.username||m.chat.id;h+='<button class="g sm" onclick="pickC(\''+k+'\',\''+m.chat.id+'\')">'+esc(n)+' · '+m.chat.id+'</button>'}});
+  st(h||'<span class="nr">پیامی پیدا نشد؛ ابتدا در ربات خودتان /start بفرستید و دوباره امتحان کنید</span>')}catch(e){st('<span class="nr">'+esc(errM(e))+'</span>')}}
+function pickC(k,id){bset(k,'c',id);render()}
+function chH(k,t,h){var c=bkS()[k];return '<details class="card"'+(c.on?' open':'')+'><summary>'+t+(c.on?' <span class="ng">● فعال</span>':'')+'</summary><div class="mut">'+h+'</div><label><input type="checkbox" style="width:auto" '+(c.on?'checked':'')+' onchange="bset(\''+k+'\',\'on\',this.checked);render()"> فعال باشد</label><input type="password" dir="ltr" placeholder="توکن ربات" value="'+esc(c.t||'')+'" onchange="bset(\''+k+'\',\'t\',this.value.trim())"><input dir="ltr" placeholder="شناسه‌ی چت (Chat ID)" value="'+esc(c.c||'')+'" onchange="bset(\''+k+'\',\'c\',this.value.trim())"><input dir="ltr" placeholder="آدرس پایه (اختیاری؛ برای پروکسی)" value="'+esc(c.b||'')+'" onchange="bset(\''+k+'\',\'b\',this.value.trim())"><button class="g" onclick="bFind(\''+k+'\')">پیدا کردن شناسه‌ی چت</button><button class="g" onclick="bTest(\''+k+'\')">آزمایش اتصال</button><div id="bt_'+k+'" class="mut"></div></details>'}
+function ghH(){var c=bkS().gh;return '<details class="card"'+(c.on?' open':'')+'><summary>🐙 گیت‌هاب (با تاریخچه)'+(c.on?' <span class="ng">● فعال</span>':'')+'</summary><div class="mut">یک مخزن <b>خصوصی جدا</b> فقط برای پشتیبان بسازید و توکن Fine-grained را فقط با اجازه‌ی Contents: Read and write روی همان مخزن بدهید. هر پشتیبان یک فایل تازه است، پس تاریخچه‌ی کامل می‌ماند.</div><label><input type="checkbox" style="width:auto" '+(c.on?'checked':'')+' onchange="bset(\'gh\',\'on\',this.checked);render()"> فعال باشد</label><input type="password" dir="ltr" placeholder="توکن گیت‌هاب" value="'+esc(c.t||'')+'" onchange="bset(\'gh\',\'t\',this.value.trim())"><input dir="ltr" placeholder="نام‌کاربری/نام‌مخزن  مثل vpcdr/backups" value="'+esc(c.r||'')+'" onchange="bset(\'gh\',\'r\',this.value.trim())"><button class="g" onclick="bTest(\'gh\')">آزمایش اتصال</button><div id="bt_gh" class="mut"></div></details>'}
+function vBk(){var b=bkS(),cr=!!(window.crypto&&crypto.subtle);
+ return '<div class="card"><b>آخرین پشتیبان موفق:</b> '+(b.last?new Date(b.last).toLocaleString('fa-IR'):'<span class="nr">هنوز گرفته نشده</span>')+'<div class="mut">اسناد: '+S.docs.length+' · مشتریان: '+S.cust.length+'</div><button onclick="bkRun(true)">☁️ پشتیبان‌گیری الان</button><div id="bkst" class="mut"></div></div>'
+ +'<div class="card"><b>فایل روی گوشی</b><div><button class="g" onclick="bkDl()">⬇️ دانلود فایل پشتیبان</button></div><label class="mut">بازیابی از فایل پشتیبان <input type="file" onchange="rs(this)"></label></div>'
+ +'<div class="card"><b>🔐 رمزگذاری</b><label><input type="checkbox" style="width:auto" '+(b.enc?'checked':'')+(cr?'':' disabled')+' onchange="bgl(\'enc\',this.checked?1:0)"> فایل‌ها با گذرواژه رمزگذاری شوند (AES-256)</label><input type="password" dir="ltr" placeholder="گذرواژه‌ی رمزگذاری" value="'+esc(b.pw||'')+'" onchange="bgl(\'pw\',this.value)"><div class="mut">گذرواژه فقط روی همین دستگاه می‌ماند. اگر گم شود، فایل‌های رمزگذاری‌شده باز نمی‌شوند؛ آن را جای امنی هم یادداشت کنید.'+(cr?'':' (رمزگذاری نیاز به آدرس https دارد)')+'</div></div>'
+ +'<div class="card"><label>پشتیبان‌گیری خودکار</label><select onchange="bgl(\'auto\',this.value)">'+[['off','خاموش'],['open','هنگام باز شدن برنامه (حداکثر هر ۶ ساعت)'],['change','هنگام باز شدن + ۲ دقیقه بعد از هر تغییر']].map(function(x){return '<option value="'+x[0]+'"'+(b.auto==x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><div class="mut">خودکار فقط وقتی برنامه باز است کار می‌کند.</div></div>'
+ +chH('tg','✈️ تلگرام','۱) در تلگرام با @BotFather یک ربات بسازید و توکنش را بردارید. ۲) در ربات خودتان /start بفرستید. ۳) «پیدا کردن شناسه‌ی چت» را بزنید. اگر تلگرام در شبکه‌ی شما فیلتر است، «آدرس پایه» را با آدرس پروکسی (راهنما) پر کنید.')
+ +chH('bl','🟢 بله','با ble.ir/botfather یک ربات بسازید و بقیه‌ی مراحل مثل تلگرام است. آدرس پیش‌فرض tapi.bale.ai است.')
+ +ghH()
+ +'<div class="card"><b>سابقه</b>'+(b.log.length?b.log.map(function(l){return '<div class="mut" style="margin-top:4px">'+new Date(l.t).toLocaleString('fa-IR')+(l.m?'':' (خودکار)')+' — '+esc(l.r)+'</div>'}).join(''):'<div class="mut">هنوز چیزی ارسال نشده.</div>')+'</div>'}
+
 /* ---------- multi-user sync ---------- */
 function roleLbl(){return S.role=='manager'?'مدیر · '+Object.keys(S.br).length+' زیرمجموعه':S.role=='branch'?'زیرمجموعه '+(S.bc||'(کد تعیین نشده)'):'تک‌کاربره'}
 function roleChip(){return S.role=='solo'?'':'<div class="bs">'+(S.role=='manager'?'👑 مدیر':'🏪 زیرمجموعه '+esc(S.bc))+'</div>'}
@@ -408,7 +460,7 @@ function vProf(){var P=S.prof,has=P.name||P.family,e=V.e||!has,so=P.soc;
  if(e)return '<div class="card">'+F7.map(function(f){return '<input id="pf_'+f[0]+'" placeholder="'+f[1]+'" value="'+esc(P[f[0]])+'">'}).join('')+'<select onchange="addSoc(this.value)"><option value="">افزودن آیدی پیام‌رسان…</option>'+SOC.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select>'+Object.keys(so).map(function(k,j){return '<label>'+k+'</label><input dir="ltr" id="sc_'+j+'" value="'+esc(so[k])+'">'}).join('')+imgB('photo','عکس پرسنلی','(مربعی)')+imgB('logo','لوگو','(ترجیحاً PNG شفاف)')+imgB('stamp','مهر / امضا','(ترجیحاً PNG شفاف)')+'<button onclick="saveP()">ذخیره</button></div>';
  var rows=F7.map(function(f){return[f[1],P[f[0]]||'']}).concat(Object.keys(so).map(function(k){return[k,so[k]]}));
  return '<div class="card"><div class="row" style="align-items:center">'+(P.photo?'<img class="av" src="'+P.photo+'">':'')+(P.logo?'<img class="ip" src="'+P.logo+'">':'')+(P.stamp?'<img class="ip" src="'+P.stamp+'">':'')+'</div><div class="big">👤 '+esc((P.name||'')+' '+(P.family||''))+'</div>'+rows.slice(2).filter(function(r){return r[1]}).map(function(r){return '<div><span class="mut">'+r[0]+': </span>'+esc(r[1])+'</div>'}).join('')+'<div class="np" style="margin-top:8px"><button onclick="V.e=1;render()">ویرایش</button><button class="g r" onclick="if(confirm(\'پروفایل حذف شود؟\')){S.prof={soc:{}};save();render()}">حذف</button></div>'+xb('pr','پروفایل مدیر',rows)+'</div>'}
-var mt='prof',MT_L=[['prof','👤 پروفایل'],['set','🎨 تنظیمات'],['lic','🔑 لایسنس'],['sec','🔒 امنیت'],['sync','🔄 تجمیع'],['help','❓ راهنما'],['contact','💬 ارتباط'],['about','ℹ️ درباره']];
+var mt='prof',MT_L=[['prof','👤 پروفایل'],['set','🎨 تنظیمات'],['lic','🔑 لایسنس'],['sec','🔒 امنیت'],['bk','☁️ پشتیبان'],['sync','🔄 تجمیع'],['help','❓ راهنما'],['contact','💬 ارتباط'],['about','ℹ️ درباره']];
 var mm=0;
 function mTitle(){for(var i=0;i<MT_L.length;i++)if(MT_L[i][0]==mt)return MT_L[i][1];return''}
 function mbarH(){return '<div class="mbar np"><button class="ib" onclick="mm=1;render()" aria-label="منو">☰</button><b>'+mTitle()+'</b></div>'}
@@ -418,6 +470,7 @@ function vMgmt(){var P=S.prof,has=P.name||P.family,th=[['light','روشن'],['da
  else if(mt=='set')b='<div class="card"><label>پوسته</label><select onchange="S.theme=this.value;save();render()">'+th.map(function(t){return '<option value="'+t[0]+'"'+(S.theme==t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select><label>واحد پول</label><select onchange="S.cur=this.value;save();render()">'+CUR.map(function(c){return '<option'+(c==S.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select><label>سقف هشدار بدهی</label><input inputmode="numeric" value="'+fmt(S.alert)+'" oninput="this.value=fmt(num(this.value))" onchange="S.alert=num(this.value);save()"></div>'+alM();
  else if(mt=='lic')b=licH();
  else if(mt=='sec')b=secH()+rsH();
+ else if(mt=='bk')b=vBk();
  else if(mt=='sync')b=vSync();
  else if(mt=='help')b=vHelp();
  else if(mt=='contact')b=vContact();
@@ -465,10 +518,15 @@ function recover(k){
  var n=prompt('رمز جدید (حداقل ۴ کاراکتر):');if(!n||n.length<4)return;
  if(k=='app'){S.appPin=hh(n);window.okL=1;try{sessionStorage.setItem('ok','1')}catch(e){}}else{S.pin=hh(n);unl=true}save();render()}
 function setAppPin(){var p=prompt('رمز ورود جدید (حداقل ۴ کاراکتر):');if(p&&p.length>=4){S.appPin=hh(p);save();if(!S.rq)setRq();else render()}}
-function bk(){dl('backup-'+today().replace(/\//g,'-')+'.json','application/json',JSON.stringify(S))}
-function rs(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result.replace(/^\ufeff/,''));if(o.kind=='sanad-branch'){alert('این فایل «ارسال زیرمجموعه» است. از «مدیریت ← تجمیع اطلاعات» وارد کنید، نه از بازیابی پشتیبان.');return}if(o.dev&&o.dev!==S.dev&&!confirm('این پشتیبان مربوط به دستگاه دیگری است. بازیابی آن هویت و اطلاعات این دستگاه را عوض می‌کند. ادامه می‌دهید؟'))return;if(confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟')){S=Object.assign(S,o);save();render()}}catch(e){alert('فایل نامعتبر')}};r.readAsText(f)}
+function bk(){dl('backup-'+today().replace(/\//g,'-')+'.json','application/json',bkText())}
+function rs(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=async function(){try{var o=JSON.parse(String(r.result).replace(/^\ufeff/,''));
+ if(o.kind=='daftar-enc'){var pw=bkS().pw||prompt('گذرواژه‌ی رمزگذاری این پشتیبان:');if(!pw)return;try{o=JSON.parse(await decT(o,pw))}catch(e){alert('گذرواژه اشتباه است یا فایل آسیب دیده است');return}}
+ if(o.kind=='sanad-branch'){alert('این فایل «ارسال زیرمجموعه» است. از «مدیریت ← تجمیع» وارد کنید، نه از بازیابی پشتیبان.');return}
+ if(!o.docs||!o.cust){alert('این فایل پشتیبان دفترحساب نیست');return}
+ if(o.dev&&o.dev!==S.dev&&!confirm('این پشتیبان مربوط به دستگاه دیگری است. بازیابی آن هویت و اطلاعات این دستگاه را عوض می‌کند. ادامه می‌دهید؟'))return;
+ if(confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟')){var keep=S.bk;S=Object.assign(S,o);S.bk=keep;save();render()}}catch(e){alert('فایل نامعتبر')}};r.readAsText(f)}
 function secH(){var D=0,C=0;S.docs.forEach(function(d){d.lines.forEach(function(l){if(l.t=='pay')D+=l.a;else C+=l.a})});
- return '<details class="card" open><summary>امنیت و پشتیبان‌گیری</summary><button onclick="chgPw()">تغییر رمز ورود</button><button class="g" onclick="lockNow()">🔒 قفل کردن برنامه</button><button class="g" onclick="setRq()">'+(S.rq?'تغییر سؤال بازیابی':'تعریف سؤال بازیابی رمز')+'</button><div class="mut">'+(S.rq?'سؤال: '+esc(S.rq):'⚠️ برای بازیابی رمزها سؤال بازیابی تعریف کنید.')+'</div><br><button class="g" onclick="bk()">دانلود نسخه پشتیبان</button><label class="mut">بازیابی پشتیبان <input type="file" accept=".json" onchange="rs(this)"></label><div class="mut">'+(D==C?'<span class="ng">✓</span> تست صحت اسناد سالم است':'⚠️ ناهمخوانی در اسناد')+'</div></details>'}
+ return '<details class="card" open><summary>امنیت و پشتیبان‌گیری</summary><button onclick="chgPw()">تغییر رمز ورود</button><button class="g" onclick="lockNow()">🔒 قفل کردن برنامه</button><button class="g" onclick="setRq()">'+(S.rq?'تغییر سؤال بازیابی':'تعریف سؤال بازیابی رمز')+'</button><div class="mut">'+(S.rq?'سؤال: '+esc(S.rq):'⚠️ برای بازیابی رمزها سؤال بازیابی تعریف کنید.')+'</div><div class="mut" style="margin-top:6px">پشتیبان‌گیری و بازیابی در تب «☁️ پشتیبان» است.</div><div class="mut">'+(D==C?'<span class="ng">✓</span> تست صحت اسناد سالم است':'⚠️ ناهمخوانی در اسناد')+'</div></details>'}
 function unlock(){if(!S.pin){setPin();return}var p=prompt('رمز مدیر:');if(p!==null){if(pinOk(p)){unl=true;render()}else alert('رمز اشتباه است')}}
 function setPin(){var p=prompt('رمز جدید مدیر (حداقل ۴ کاراکتر):');if(p&&p.length>=4){S.pin=hh(p);unl=true;save();if(!S.rq)setRq();else render()}}
 
@@ -493,7 +551,7 @@ function vHelp(){
  ['رمز، بازیابی و پشتیبان','ورود به برنامه با نام کاربری و رمز است و از «مدیریت» می‌توانید رمز ورود را تغییر دهید یا برنامه را قفل کنید. اگر رمز ورود را فراموش کردید، در صفحه‌ی ورود «فراموشی رمز» را بزنید، کد دستگاه و کد چالش را برای مدیریت نرم‌افزار بفرستید و پاسخ ایشان را بچسبانید تا رمز به حالت اولیه برگردد. برای رمز مدیر (لایسنس و ریست) حتماً «سؤال بازیابی» تعریف کنید تا با «فراموشی رمز» بتوانید رمز جدید بسازید. از «دانلود نسخه پشتیبان» مرتب فایل بگیرید و در صورت نیاز بازیابی کنید.'],
  ['ریست نرم و سخت','هر دو فقط با رمز مدیر و تأیید دوباره انجام می‌شوند و قبلشان پشتیبان خودکار دانلود می‌شود. ریست نرم: اسناد، یادداشت‌ها و اقساط پاک می‌شود. ریست سخت: همه‌چیز از جمله مشتریان، پروفایل، تنظیمات و رمزها پاک می‌شود.'],
  ['نصب روی گوشی','در مرورگر Chrome از منو گزینه‌ی «افزودن به صفحه‌ی اصلی» یا «Install app» را بزنید تا مثل یک برنامه باز شود و آفلاین هم کار کند.'],
- ['تجمیع اطلاعات چند کاربر','تا ۶ زیرمجموعه و یک مدیر. در «مدیریت ← تجمیع اطلاعات»: هر زیرمجموعه نقش «زیرمجموعه» و کد B1 تا B6 (که مدیر می‌دهد) را می‌گذارد و «ساخت و ارسال فایل برای مدیر» را می‌زند. مدیر نقش «مدیر» را انتخاب و فایل‌ها را «دریافت» می‌کند. هر سند کد یکتا دارد، پس دریافت دوباره‌ی یک فایل سند تکراری نمی‌سازد. نام حساب‌ها را در همه‌ی دستگاه‌ها یکسان بنویسید؛ در صورت تفاوت از «ادغام با حساب دیگر» استفاده کنید. اسناد زیرمجموعه را فقط خودش ویرایش یا حذف می‌کند و بعد از ویرایش باید فایل جدید بفرستد.'],['ذخیره‌ی اطلاعات','اطلاعات فقط روی همین دستگاه و همین مرورگر ذخیره می‌شود. با پاک کردن اطلاعات مرورگر از بین می‌رود، پس پشتیبان بگیرید.'],
+ ['تجمیع اطلاعات چند کاربر','تا ۶ زیرمجموعه و یک مدیر. در «مدیریت ← تجمیع اطلاعات»: هر زیرمجموعه نقش «زیرمجموعه» و کد B1 تا B6 (که مدیر می‌دهد) را می‌گذارد و «ساخت و ارسال فایل برای مدیر» را می‌زند. مدیر نقش «مدیر» را انتخاب و فایل‌ها را «دریافت» می‌کند. هر سند کد یکتا دارد، پس دریافت دوباره‌ی یک فایل سند تکراری نمی‌سازد. نام حساب‌ها را در همه‌ی دستگاه‌ها یکسان بنویسید؛ در صورت تفاوت از «ادغام با حساب دیگر» استفاده کنید. اسناد زیرمجموعه را فقط خودش ویرایش یا حذف می‌کند و بعد از ویرایش باید فایل جدید بفرستد.'],['پشتیبان‌گیری ابری','در «مدیریت ← ☁️ پشتیبان» می‌توانید پشتیبان را خودکار به ربات تلگرام یا بله‌ی خودتان و/یا به یک مخزن خصوصی گیت‌هاب بفرستید. توکن و شناسه‌ی چت را خودتان وارد می‌کنید و فقط روی همین دستگاه می‌ماند. رمزگذاری (AES-256) پیشنهاد می‌شود. بازیابی: فایل را از تلگرام/بله/گیت‌هاب دانلود و در همان تب «بازیابی از فایل» را بزنید. خودکار فقط وقتی برنامه باز است کار می‌کند.'],['ذخیره‌ی اطلاعات','اطلاعات فقط روی همین دستگاه و همین مرورگر ذخیره می‌شود. با پاک کردن اطلاعات مرورگر از بین می‌رود، پس پشتیبان بگیرید.'],
  ['ارتباط با ما','نظر، پیشنهاد یا مشکل را از «ارتباط با ما» بفرستید تا به ایمیل سازنده برسد. مشخصات سازنده در «درباره ما» است.']];
  return '<div class="card">'+H.map(function(h){return '<details><summary>'+h[0]+'</summary><div>'+h[1]+'</div></details>'}).join('')+'</div><div class="mut" style="text-align:center">نسخه '+VER+'</div>'}
 function notify(t,b){try{if(window.Notification&&Notification.permission=='granted'&&navigator.serviceWorker){navigator.serviceWorker.ready.then(function(r){r.showNotification('⏰ '+t,{body:b,icon:'icon-192.png',vibrate:[300,150,300],requireInteraction:true,tag:t})});return}}catch(e){}alert('⏰ '+t+'\n'+b)}
@@ -507,7 +565,7 @@ function icsFor(t,al,d){var m=String(al||'').match(/^(\d+)\/(\d+)\/(\d+) (\d\d):
 function icsI(k,i){var x=k=='d'?S.docs[i]:k=='n'?S.notes[i]:S.inst[i];icsFor(k=='d'?'سند '+x.no:k=='n'?(x.t||'یادداشت'):'قسط '+fmt(x.a),x.alarm||x.al,x.desc||x.x||x.d||'')}
 var CQ='برای هشدار حتی وقتی برنامه بسته است، در تقویم گوشی هم ثبت شود؟';
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
-licInit();chk();render();
+licInit();chk();render();bkAuto();
 </script>
 </body>
 </html>
