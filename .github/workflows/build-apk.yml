@@ -24,6 +24,15 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
+      - name: Prepare webDir (www)
+        run: |
+          mkdir -p www
+          for item in *; do
+            if [ "$item" != "www" ] && [ "$item" != "android" ] && [ "$item" != "node_modules" ] && [ "$item" != "package.json" ] && [ "$item" != "package-lock.json" ] && [ "$item" != "capacitor.config.json" ] && [ "$item" != "README.md" ]; then
+              cp -r "$item" www/
+            fi
+          done
+
       - name: Install Capacitor
         run: npm install
 
