@@ -126,6 +126,8 @@ html.hm-on,html.hm-on body{overflow:hidden;height:100dvh}
 .hm .warn{padding:5px 10px;font-size:13px;border-radius:10px}
 .hm>.card{padding:6px 10px!important}
 @media (max-height:720px){.hm{gap:6px}.hm .ban{padding:8px 12px!important}.hm .ban .bs{display:none}.hm .ban .bt{font-size:18px}.hm .ban .clock{font-size:22px}.hm .stats .card{padding:5px 10px}.hm .stats .big{font-size:18px}.hm .grid{gap:8px!important}.hm .grid .tile span{font-size:21px}.hm .grid .tile{font-size:12.5px;gap:1px}}
+button:disabled{opacity:.5;box-shadow:none;transform:none;cursor:not-allowed}
+#tx p{margin:0 0 10px;line-height:1.9;font-size:13.5px}#tx h4{margin:10px 0 3px;color:var(--ac)}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ S.first=S.first||Date.now();
 function rid(){return Math.random().toString(36).slice(2,8)}
 S.dev=S.dev||('D'+rid().toUpperCase());S.role=S.role||'solo';S.bc=S.bc||'';S.bname=S.bname||'';S.br=S.br||{};S.dels=S.dels||[];S.alias=S.alias||{};bkS();
 S.docs.forEach(function(d,i){if(!d.id){d.id=S.dev+'-'+Date.now().toString(36)+rid().slice(0,3)+i;d.ts=d.ts||Date.now()}if(d.by===undefined)d.by=''});
-var VER='Ver11.0Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
+var VER='Ver11.1Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
 var TI={doc:['📝','#3f6591'],docs:['🗂️','#5b6fd6'],cust:['👥','#1f9d8a'],rep:['📊','#c9772b'],bal:['⚖️','#8a5cc6'],notes:['🗒️','#c9a21b'],inst:['💳','#c24a4a'],tools:['🧮','#4a8f3c'],mgmt:['⚙️','#5a6b7d']};
 var tab='home',ed=-1,repC='',repQ='',repF='',repT='',tf='',bf='',unl=false,XD={};
 var TYPES=['مشتری','بانک','صندوق','هزینه','درآمد','سایر'],LM={'یک‌ماهه (رایگان)':1,'۶ ماهه':6,'۹ ماهه':9,'یک‌ساله':12,'دو ساله':24,'دائمی':0};
@@ -210,9 +212,28 @@ function ex(k,kind){var x=XD[k],tx=x.t+'\n'+x.r.map(function(r){return r.join(' 
  else if(kind=='xls')dl(x.t+'.csv','text/csv',x.r.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'));
  else dl(x.t+'.doc','application/msword','<html dir="rtl"><meta charset="utf-8"><h3>'+esc(x.t)+'</h3><table border="1">'+x.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></html>')}
 
+/* ---------- terms ---------- */
+var TV=1,TERMS=[
+['۱. پذیرش شرایط','استفاده از «دفترحساب» (از این پس «برنامه») به‌معنای پذیرش کامل و بدون قید و شرط این شرایط است. اگر نمی‌پذیرید، از برنامه استفاده نکنید.'],
+['۲. ماهیت برنامه','برنامه یک ابزار کمکی ساده برای ثبت و دفترداری است. جایگزین حسابدار رسمی، حسابرس، مشاور مالی، مالیاتی یا حقوقی نیست. گزارش‌ها، ترازها، PDF و تصاویر خروجی، سند رسمی حسابداری، مالیاتی یا قضایی نیستند. صحت ورودی‌ها، محاسبات و استفاده از خروجی‌ها در برابر هر شخص یا مرجعی فقط بر عهده‌ی کاربر است.'],
+['۳. اطلاعات و حریم خصوصی','اطلاعات شما فقط روی دستگاه خودتان ذخیره می‌شود و سازنده به آن دسترسی ندارد. اگر از «ارتباط با ما» استفاده کنید، متن پیام و اطلاعات تماسی که خودتان وارد می‌کنید برای سازنده ایمیل می‌شود. پشتیبان‌گیری از طریق تلگرام، بله، گیت‌هاب یا هر سرویس دیگر با انتخاب و مسئولیت خود شماست و تابع قوانین و سیاست‌های همان سرویس‌هاست. نگهداری امن رمزها، توکن‌ها و فایل‌های پشتیبان بر عهده‌ی کاربر است.'],
+['۴. نگهداری و پشتیبان‌گیری','پاک شدن اطلاعات مرورگر، خرابی یا گم شدن دستگاه، فراموشی رمز یا گذرواژه‌ی رمزگذاری، یا هر علت دیگری که به از دست رفتن اطلاعات منجر شود، بر عهده‌ی کاربر است. پشتیبان‌گیری منظم وظیفه‌ی کاربر است.'],
+['۵. مالکیت فکری و کپی‌رایت','برنامه، کد، طراحی، رابط کاربری، نام و نشان «دفترحساب»، متن‌ها و مستندات متعلق به وحید گل دی پور است و همه‌ی حقوق آن محفوظ است. © وحید گل دی پور. کپی، بازنشر، فروش، اجاره، توزیع، تغییر، مهندسی معکوس، استخراج کد، حذف یا تغییر نام سازنده و ساخت اثر مشتق بدون اجازه‌ی کتبی ممنوع است. اطلاعات، لوگو، مهر و تصاویری که کاربر وارد می‌کند متعلق به خود کاربر است و او تأیید می‌کند حق استفاده از آن‌ها را دارد.'],
+['۶. لایسنس','لایسنس، اجازه‌ی استفاده‌ی غیرانحصاری و غیرقابل‌انتقال برای یک دستگاه و در مدت تعیین‌شده است. اشتراک‌گذاری، فروش یا استفاده از کد لایسنس روی دستگاه دیگر ممنوع است. پس از پایان مدت یا بدون لایسنس، برنامه فقط‌خواندنی است و سازنده می‌تواند در صورت تخلف، لایسنس را لغو کند.'],
+['۷. سلب ضمانت','برنامه «همان‌گونه که هست» و «بر حسب موجود بودن» ارائه می‌شود. سازنده هیچ ضمانت صریح یا ضمنی نمی‌دهد، از جمله ضمانت نبودن خطا یا اشکال، دقت محاسبات، دسترس‌پذیری بدون وقفه، امنیت مطلق و مناسب بودن برای هدف خاص.'],
+['۸. محدودیت مسئولیت','تا حداکثر حدی که قانون اجازه می‌دهد، سازنده و همکاران او در برابر هیچ خسارتی مسئول نیستند، از جمله: خسارت مستقیم، غیرمستقیم، تبعی یا اتفاقی؛ از دست رفتن یا فاش شدن اطلاعات؛ از دست رفتن سود، درآمد، اعتبار یا فرصت؛ جریمه‌ها و اختلافات مالی، مالیاتی یا حقوقی؛ و هر تصمیمی که بر پایه‌ی برنامه گرفته شود، حتی اگر احتمال آن اعلام شده باشد. اگر قانون رد کامل مسئولیت را اجازه ندهد، سقف مسئولیت سازنده از مبلغی که کاربر بابت لایسنس همان دستگاه پرداخته بیشتر نخواهد بود. استفاده از برنامه با مسئولیت کامل کاربر است.'],
+['۹. استفاده‌ی مجاز','استفاده از برنامه برای هر کار خلاف قانون، فریب یا زیان رساندن به دیگران ممنوع است و مسئولیت آن تماماً با کاربر است.'],
+['۱۰. تغییر شرایط','سازنده می‌تواند این شرایط را تغییر دهد. شماره‌ی نسخه‌ی شرایط در برنامه ثبت می‌شود و در صورت تغییر، پذیرش دوباره لازم است.'],
+['۱۱. قانون حاکم و تماس','این شرایط تابع قوانین جمهوری اسلامی ایران است. تماس: وحید گل دی پور، 09371226509، v.goldypoor@gmail.com.']];
+function termsOk(){return !!(S.terms&&S.terms.v==TV)}
+function termsBody(){return '<div id="tx">'+TERMS.map(function(t){return '<h4>'+t[0]+'</h4><p>'+t[1]+'</p>'}).join('')+'</div>'}
+function termsH(){return '<div class="ban" style="margin-top:3vh"><div class="bt">📒 دفترحساب</div><div class="bs">شرایط استفاده، کپی‌رایت و محدودیت مسئولیت</div></div><div class="card" style="max-height:50vh;overflow:auto">'+termsBody()+'</div><label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" id="tk" style="width:auto;margin-top:5px" onchange="$(\'tb\').disabled=!this.checked"> شرایط و قوانین بالا را خوانده‌ام و بدون قید و شرط می‌پذیرم.</label><button id="tb" disabled onclick="acceptT()">می‌پذیرم و وارد می‌شوم</button><button class="g" onclick="alert(\'بدون پذیرش شرایط و قوانین، استفاده از برنامه ممکن نیست.\')">نمی‌پذیرم</button>'+FT}
+function acceptT(){if(!$('tk').checked)return;S.terms={v:TV,ts:Date.now()};save();render()}
+
 /* ---------- shell ---------- */
 function render(){
- document.documentElement.setAttribute('data-t',S.theme);document.documentElement.classList.toggle('hm-on',tab=='home'&&!lk());
+ document.documentElement.setAttribute('data-t',S.theme);document.documentElement.classList.toggle('hm-on',tab=='home'&&!lk()&&termsOk());
+ if(!termsOk()){$('app').innerHTML=termsH();return}
  if(lk()){$('app').innerHTML=lockH();return}
  var h=tab=='home'?'':'<header class="np"><button class="g ib" onclick="back()" title="بازگشت">‹</button><h2>'+PG[tab]+'</h2><button class="g ib" onclick="goHome()" title="صفحه اصلی">⌂</button></header>';
  $('app').innerHTML=h+({home:vHome,doc:vDoc,docs:vDocs,cust:vCust,rep:vRep,bal:vBal,sync:vSync,about:vAbout,contact:vContact,dview:vDview,cview:vCview,iview:vIview,nview:vNview,rview:vRview,prof:vProf,notes:vNotes,inst:vInst,tools:vTools,mgmt:vMgmt,help:vHelp})[tab]()+(tab=='home'?'':FT);
@@ -270,7 +291,7 @@ function issue(){if(!gate())return;rd();var m=$('msg'),ls=DL.map(function(l){ret
  var ds=pd.y+'/'+pad(pd.m)+'/'+pad(pd.d),al=alV('al');ls.forEach(function(l){addCust(l.c)});
  if(ed>=0){var D=S.docs[ed];D.lines=ls;D.desc=$('ds').value;D.alarm=al;D.fired=0;D.ts=Date.now()}
  else{var no=nextNo(ds);S.docs.push({id:S.dev+'-'+Date.now().toString(36)+rid().slice(0,3),ts:Date.now(),by:S.bc||'',no:no,seq:+no.slice(2),ym:pd.y+'-'+pd.m,date:ds,lines:ls,desc:$('ds').value,alarm:al})}
- save();if(al&&confirm(CQ))icsFor('سند '+(ed>=0?S.docs[ed].no:S.docs[S.docs.length-1].no),al,$('ds').value);ed=-1;nav('docs')}
+ save();if(al&&confirm(CQ))icsFor('سند '+(ed>=0?S.docs[ed].no:S.docs[S.docs.length-1].no),al,$('ds').value);var we=ed>=0;ed=-1;if(we)back();else nav('docs')}
 function vDocs(){var q=nz(repQ),L=[],cur='',h='<div class="card np">'+bsel()+'<input placeholder="جستجو: شماره، تاریخ، نام، شرح" value="'+esc(repQ)+'" onchange="repQ=this.value;render()"></div>',rows=[['شماره','تاریخ','بدهکار','بستانکار','مبلغ','شرح']];
  S.docs.forEach(function(d,i){if(!bOk(d))return;if(q&&nz(d.no+d.date+d.desc+d.lines.map(function(l){return l.c}).join(' ')).indexOf(q)<0)return;L.push({d:d,i:i})});
  L.sort(function(a,b){return yk(b.d)-yk(a.d)||b.d.seq-a.d.seq});
@@ -308,9 +329,9 @@ function vRep(){var b=bal(),q=nz(repQ),h='<div class="card np"><input placeholde
 function vRview(){var i=V.rview,c=S.cust[i];if(!c)return nf();var e=V.e,run=0,F=nz(repQ),rows=[['سند','تاریخ','شرح','بدهکار','بستانکار','مانده']],tr='';
  S.docs.forEach(function(d,k){d.lines.forEach(function(l){if(l.c!=c.name)return;var s=l.t=='pay'?l.a:-l.a;run+=s;if(F&&nz(d.no+d.date+d.desc).indexOf(F)<0)return;if(repF&&d.date<repF)return;if(repT&&d.date>repT)return;
   rows.push([d.no,d.date,d.desc,s>0?fmt(l.a):'',s<0?fmt(l.a):'',fmt(Math.abs(run))]);
-  tr+='<tr><td>'+d.no+bdg(d)+'</td><td>'+d.date+'</td><td>'+esc(d.desc)+'</td><td>'+(s>0?'<span class="chip d">'+fmt(l.a)+'</span>':'')+'</td><td>'+(s<0?'<span class="chip c">'+fmt(l.a)+'</span>':'')+'</td><td class="nb">'+fmt(Math.abs(run))+'</td>'+(e?'<td class="np">'+(own(d)?'<button class="g sm" onclick="editDoc('+k+')">ویرایش</button><button class="g r sm" onclick="delDoc('+k+')">حذف</button>':'')+'</td>':'')+'</tr>'})});
+  tr+='<tr><td><u style="cursor:pointer" onclick="op(\'dview\','+k+',0)">'+d.no+'</u>'+bdg(d)+'</td><td>'+d.date+'</td><td>'+esc(d.desc)+'</td><td>'+(s>0?'<span class="chip d">'+fmt(l.a)+'</span>':'')+'</td><td>'+(s<0?'<span class="chip c">'+fmt(l.a)+'</span>':'')+'</td><td class="nb">'+fmt(Math.abs(run))+'</td>'+'</tr>'+(e?'<tr class="np"><td colspan="6" style="text-align:right">'+(own(d)?'<button class="g sm" onclick="editDoc('+k+')">✏️ ویرایش سند '+d.no+'</button><button class="g r sm" onclick="delDoc('+k+')">🗑️ حذف</button>':'<span class="mut">این سند از زیرمجموعه‌ی '+esc(d.by)+' است و فقط در دستگاه خودش ویرایش می‌شود.</span>')+'</td></tr>':'')})});
  return '<div class="card np"><input placeholder="جستجو: شماره یا شرح" value="'+esc(repQ)+'" onchange="repQ=this.value;render()"><div class="ln"><input placeholder="از تاریخ 1405/01/01" value="'+esc(repF)+'" onchange="repF=this.value;render()"><input placeholder="تا تاریخ" value="'+esc(repT)+'" onchange="repT=this.value;render()"></div></div>'
- +'<div class="card"><b>'+esc(c.name)+'</b> '+balChip(run)+' <span class="mut">'+S.cur+'</span> '+stLbl(run)+'<div class="wrap"><table><tr><th>سند</th><th>تاریخ</th><th>شرح</th><th>بدهکار</th><th>بستانکار</th><th>مانده</th>'+(e?'<th class="np"></th>':'')+'</tr>'+tr+'</table></div><div class="np">'+(e?'<button onclick="V.e=0;render()">پایان ویرایش</button>':'<button class="g" onclick="V.e=1;render()">ویرایش</button>')+'</div>'+(e?'':xb('rv','گزارش '+c.name,rows))+'</div>'}
+ +'<div class="card"><b>'+esc(c.name)+'</b> '+balChip(run)+' <span class="mut">'+S.cur+'</span> '+stLbl(run)+'<div class="wrap"><table><tr><th>سند</th><th>تاریخ</th><th>شرح</th><th>بدهکار</th><th>بستانکار</th><th>مانده</th>'+''+'</tr>'+tr+'</table></div><div class="np">'+(e?'<button onclick="V.e=0;render()">پایان ویرایش</button>':'<button class="g" onclick="V.e=1;render()">✏️ ویرایش / حذف اسناد</button>')+'</div>'+(e?'':xb('rv','گزارش '+c.name,rows))+'</div>'}
 function vBal(){var b=bal(bf),D=0,C=0,sd=0,sc=0,rows=[['حساب','نوع','بدهکار','بستانکار']],tr='';
  S.docs.forEach(function(d){if(!bOk(d))return;d.lines.forEach(function(l){if(l.t=='pay')D+=l.a;else C+=l.a})});
  S.cust.forEach(function(c){var v=b[c.name]||0;if(!v||(tf&&c.type!=tf))return;if(v>0)sd+=v;else sc-=v;rows.push([c.name,c.type||'',v>0?fmt(v):'',v<0?fmt(-v):'']);tr+='<tr><td>'+esc(c.name)+'</td><td>'+esc(c.type||'')+'</td><td>'+(v>0?'<span class="chip d">'+fmt(v)+'</span>':'')+'</td><td>'+(v<0?'<span class="chip c">'+fmt(-v)+'</span>':'')+'</td></tr>'});
@@ -354,7 +375,7 @@ function calcV(){var d=toDate($('v0').value,+$('v1').value,+$('v2').value,+$('v3
 /* ---------- backup channels ---------- */
 var NAMES={tg:'تلگرام',bl:'بله',gh:'گیت‌هاب'};
 function bkS(){var b=S.bk=S.bk||{};b.tg=b.tg||{};b.bl=b.bl||{};b.gh=b.gh||{};b.log=b.log||[];if(b.auto===undefined)b.auto='open';return b}
-function bkText(){var o=Object.assign({},S);delete o.bk;o.kind='sanad-full';o.exported=Date.now();return JSON.stringify(o)}
+function bkText(){var o=Object.assign({},S);delete o.bk;delete o.terms;o.kind='sanad-full';o.exported=Date.now();return JSON.stringify(o)}
 function b64e(u){var s='',i;for(i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
 async function encT(text,pw){var en=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),km=await crypto.subtle.importKey('raw',en.encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,en.encode(text)));return JSON.stringify({kind:'daftar-enc',v:1,kdf:'PBKDF2-SHA256',it:200000,salt:b64e(salt),iv:b64e(iv),data:b64e(ct)})}
 async function decT(o,pw){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u(o.salt),iterations:o.it||200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(o.iv)},k,b64u(o.data)))}
@@ -531,7 +552,7 @@ function unlock(){if(!S.pin){setPin();return}var p=prompt('رمز مدیر:');if
 function setPin(){var p=prompt('رمز جدید مدیر (حداقل ۴ کاراکتر):');if(p&&p.length>=4){S.pin=hh(p);unl=true;save();if(!S.rq)setRq();else render()}}
 
 /* ---------- help ---------- */
-function vAbout(){return '<div class="ban"><div class="bt">📒 دفترحساب</div><div class="bs">'+VER+'</div><div>برنامه‌ی ساده‌ی حسابداری مبتنی بر سند برای مشاغل کوچک</div></div><div class="card"><div class="big">👨‍💻 وحید گل دی پور</div><div class="mut">طراح و سازنده</div><div style="margin-top:8px"><a class="lnk" href="tel:09371226509">📞 09371226509</a><a class="lnk" href="mailto:v.goldypoor@gmail.com">✉️ v.goldypoor@gmail.com</a></div><div class="np"><button onclick="nav(\'contact\')">ارتباط با پشتیبان</button><button class="g" onclick="nav(\'help\')">راهنما</button></div></div>'}
+function vAbout(){return '<div class="ban"><div class="bt">📒 دفترحساب</div><div class="bs">'+VER+'</div><div>برنامه‌ی ساده‌ی حسابداری مبتنی بر سند برای مشاغل کوچک</div></div><div class="card"><div class="big">👨‍💻 وحید گل دی پور</div><div class="mut">طراح و سازنده</div><div style="margin-top:8px"><a class="lnk" href="tel:09371226509">📞 09371226509</a><a class="lnk" href="mailto:v.goldypoor@gmail.com">✉️ v.goldypoor@gmail.com</a></div><div class="np"><button onclick="nav(\'contact\')">ارتباط با پشتیبان</button><button class="g" onclick="nav(\'help\')">راهنما</button></div></div><details class="card"><summary>📜 شرایط، کپی‌رایت و محدودیت مسئولیت</summary><div class="mut">'+(S.terms?'پذیرفته‌شده در '+new Date(S.terms.ts).toLocaleDateString('fa-IR')+' (نسخه‌ی شرایط '+S.terms.v+')':'')+'</div>'+termsBody()+'</details>'}
 function vContact(){return '<div class="card"><div class="mut" style="margin-bottom:8px">نظر، پیشنهاد یا مشکل خود را برای سازنده و پشتیبان برنامه بنویسید؛ پیام به ایمیل ایشان ارسال می‌شود.</div><input id="cn" placeholder="نام شما (اختیاری)" value="'+esc(((S.prof.name||'')+' '+(S.prof.family||'')).trim())+'"><input id="cc" placeholder="شماره تماس یا ایمیل برای پاسخ (اختیاری)" value="'+esc(S.prof.email||S.prof.phone||'')+'"><select id="ct"><option>نظر</option><option>پیشنهاد</option><option>گزارش خطا</option><option>پشتیبانی</option></select><textarea id="cm" placeholder="پیام شما…" style="min-height:120px"></textarea><button onclick="sendC()">ارسال پیام</button><div id="cs" class="mut"></div></div>'}
 function sendC(){var m=$('cm').value.trim();if(!m){alert('پیام را بنویسید');return}var t=$('ct').value,st=$('cs');st.textContent='در حال ارسال…';
  var info='\n\n— '+$('cn').value+' | '+$('cc').value+' | '+VER;
