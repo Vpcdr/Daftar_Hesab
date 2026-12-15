@@ -144,6 +144,16 @@ button:disabled{opacity:.5;box-shadow:none;transform:none;cursor:not-allowed}
 .hm .grid .tile:active{box-shadow:0 1px 0 var(--line)}
 .sb{background:var(--tile)!important;border:1px solid var(--line)!important;box-shadow:0 3px 0 var(--line)!important}
 .fv{position:absolute;left:14px;bottom:12px;line-height:0}
+/* آیکون‌ها: خودِ آیکون دکمه است؛ زمینه‌ی کاشی محو و یک‌دست، سایه‌ی نرم زیر آیکون برای عمق سه‌بعدی */
+.hm .grid .tile{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:20px;position:relative;overflow:visible}
+.hm .grid .tile::before{content:"";position:absolute;left:12%;right:12%;bottom:22%;height:14%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--sh),.34),rgba(var(--sh),0) 70%);filter:blur(3px);pointer-events:none}
+.hm .grid .tile img{position:relative;filter:drop-shadow(0 7px 6px rgba(var(--sh),.38)) drop-shadow(0 1px 1px rgba(var(--sh),.5));transition:transform .12s ease}
+.hm .grid .tile:active{transform:none;background:color-mix(in srgb,var(--ac) 12%,transparent)!important}
+.hm .grid .tile:active img{transform:translateY(3px) scale(.96);filter:drop-shadow(0 2px 3px rgba(var(--sh),.4))}
+.sb{background:transparent!important;border:0!important;box-shadow:none!important}
+.sb img{filter:drop-shadow(0 6px 5px rgba(var(--sh),.38))}
+.sb:active img{transform:translateY(3px) scale(.96)}
+.hm .grid .tile .tl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.5vw,16px);height:2.6em;line-height:1.25;text-align:center}
 </style>
 </head>
 <body>
@@ -160,7 +170,7 @@ S.first=S.first||Date.now();
 function rid(){return Math.random().toString(36).slice(2,8)}
 S.dev=S.dev||('D'+rid().toUpperCase());S.role=S.role||'solo';S.bc=S.bc||'';S.bname=S.bname||'';S.br=S.br||{};S.dels=S.dels||[];S.alias=S.alias||{};bkS();
 S.docs.forEach(function(d,i){if(!d.id){d.id=S.dev+'-'+Date.now().toString(36)+rid().slice(0,3)+i;d.ts=d.ts||Date.now()}if(d.by===undefined)d.by=''});
-var VER='Ver12.1Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
+var VER='Ver12.2Azar',KV=['dv','cv','nv','iv','pr'],FT='<div class="ft">طراحی توسط <b>وحید گل دی پور</b></div>';
 var TI={doc:['📝','#3f6591'],docs:['🗂️','#5b6fd6'],cust:['👥','#1f9d8a'],rep:['📊','#c9772b'],bal:['⚖️','#8a5cc6'],notes:['🗒️','#c9a21b'],inst:['💳','#c24a4a'],tools:['🧮','#4a8f3c'],mgmt:['⚙️','#5a6b7d']};
 var tab='home',ed=-1,repC='',repQ='',repF='',repT='',tf='',bf='',unl=false,XD={};
 var TYPES=['مشتری','بانک','صندوق','هزینه','درآمد','سایر'],LM={'یک‌ماهه (رایگان)':1,'۶ ماهه':6,'۹ ماهه':9,'یک‌ساله':12,'دو ساله':24,'دائمی':0};
@@ -265,7 +275,7 @@ function vHome(){
  +(over.length?'<div class="warn">بدهی بیش از سقف هشدار: '+over.map(esc).join('، ')+'</div>':'')
  +(late?'<div class="warn">'+late+' قسط سررسید شده یا امروز است</div>':'')+licW()
  +'<div class="stats"><div class="card"><div class="mut">بدهی من · '+S.cur+'</div><div class="big nr">'+fmt(db)+'</div></div><div class="card"><div class="mut">طلب من · '+S.cur+'</div><div class="big ng">'+fmt(cr)+'</div></div></div>'
- +'<div class="grid">'+Object.keys(TI).map(function(k){return '<button class="tile" style="--tc:'+TI[k][1]+'" onclick="nav(\''+k+'\')"><img src="icons/'+k+'.webp" alt="" width="256" height="256" decoding="async" draggable="false">'+PG[k]+'</button>'}).join('')+'</div></div>'+fabH();
+ +'<div class="grid">'+Object.keys(TI).map(function(k){return '<button class="tile" style="--tc:'+TI[k][1]+'" onclick="nav(\''+k+'\')"><img src="icons/'+k+'.webp" alt="" width="256" height="256" decoding="async" draggable="false"><span class="tl">'+PG[k]+'</span>'+'</button>'}).join('')+'</div></div>'+fabH();
 }
 var fo=0;
 function fabH(){return '<div class="fb np"><span class="fv">'+vp(34)+'</span><button class="fab" onclick="fo=1;render()" aria-label="جدید">+</button><div class="fc">طراحی توسط <b>وحید گل دی پور</b></div></div>'+(fo?'<div class="bd" onclick="fo=0;render()"></div><div class="sh2"><div class="sg2"></div><div class="st2">ثبت جدید</div><div class="so">'+[['📝','صدور سند','doc','#3f6591'],['🗒️','یادداشت جدید','note','#c9a21b'],['💳','قسط جدید','inst','#c24a4a']].map(function(x){return '<button class="sb" style="--tc:'+x[3]+'" onclick="fgo(\''+x[2]+'\')"><img src="icons/'+(x[2]=='note'?'notes':x[2])+'.webp" alt="">'+x[1]+'</button>'}).join('')+'</div></div>':'')}
